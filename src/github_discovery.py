@@ -96,6 +96,44 @@ def search_candidate_repositories() -> list[dict[str, Any]]:
     return results
 
 
+def scan_review_sources() -> list[dict[str, Any]]:
+    """Scan hand-picked promising repositories, but keep all assets review-only."""
+    data = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
+    candidates: list[dict[str, Any]] = []
+    for source in data.get("review_sources", []):
+        repo = source["repository"]
+        branch = source["default_branch"]
+        try:
+            tree = get_json(f"{API}/repos/{repo}/git/trees/{branch}", {"recursive": "1"})
+        except requests.RequestException as exc:
+            candidates.append({
+                "repository": repo,
+                "rights_status": "manual_review_required",
+                "reason": f"Could not inspect priority review source: {exc}",
+            })
+            continue
+        wanted = set(source.get("asset_paths", []))
+        for entry in tree.get("tree", []):
+            path = entry.get("path", "")
+            if path not in wanted:
+                continue
+            candidates.append({
+                "repository": repo,
+                "repository_url": f"https://github.com/{repo}",
+                "path": path,
+                "download_url": f"https://raw.githubusercontent.com/{repo}/{branch}/{path}",
+                "declared_licence": source.get("declared_licence"),
+                "licence_file": source.get("licence_file"),
+                "declared_credit": source.get("declared_credit"),
+                "source_creator": source.get("source_creator"),
+                "rights_status": "priority_manual_review",
+                "reason": source.get("review_reason"),
+                "sha": entry.get("sha"),
+                "size_bytes": entry.get("size"),
+            })
+    return candidates
+
+
 def scan_curated_repositories() -> list[dict[str, Any]]:
     data = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
     allowlist = curated_asset_map()
@@ -145,9 +183,10 @@ def scan_curated_repositories() -> list[dict[str, Any]]:
 def discover_candidates() -> list[dict[str, Any]]:
     """Combine curated repository scans with broad GitHub video-file discovery."""
     curated = scan_curated_repositories()
-    curated_keys = {(item.get("repository"), item.get("path")) for item in curated}
+    priority = scan_review_sources()
+    curated_keys = {(item.get("repository"), item.get("path")) for item in curated + priority}
     other = search_candidate_repositories()
     for item in other:
         if (item.get("repository"), item.get("path")) not in curated_keys:
             curated.append(item)
-    return curated
+    return curated + priority
