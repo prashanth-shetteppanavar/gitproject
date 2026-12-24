@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "id": "replace-with-unique-id",
+      "status": "pending",
+      "file_uri": "REPLACE_WITH_APPROVED_CLOUD_STORAGE_URI",
+      "title": "Replace with an accurate title",
+      "description": "Replace with an accurate description and required attribution.",
+      "tags": [],
+      "format": "short",
+      "privacy_status": "private",
+      "source_url": "https://example.com/source",
+      "rights_basis": "owner_created_or_written_permission_or_verified_license",
+      "license_name": "REPLACE_WITH_LICENSE",
+      "attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION",
+      "permission_evidence": "REPLACE_WITH_PERMISSION_RECORD_OR_LICENSE_URL"
+    }
+  ]
+}
