@@ -58,6 +58,20 @@ Current target cadence: 3 posts per day, planned at 09:00, 14:00 and 20:00 Asia/
 - queue/: generated candidate and approved-asset manifests
 - .github/workflows/pipeline.yml: scheduled discovery/validation only
 
+## Metricool publishing adapter
+
+A guarded Metricool REST API adapter is included. It can schedule one video to multiple connected networks in one request and set auto-publishing. Metricool's API is available on Advanced and Custom plans; Free and Starter plans do not include API access. The user must create the API token in Metricool Account Settings > API and store it as a GitHub Secret. Never paste the token into source code or chat.
+
+Required GitHub Actions Secrets:
+- METRICOOL_USER_TOKEN
+- METRICOOL_USER_ID
+- METRICOOL_BLOG_ID
+
+Required GitHub Actions Variable:
+- METRICOOL_AUTO_PUBLISH=false initially; change to true only after the account list, rights gate, media handling and test post are verified.
+
+The adapter accepts a public, non-expiring HTTPS media URL. A later worker/storage step must prepare that URL; GitHub raw file links are not intended to be permanent media hosting.
+
 ## Setup
 
 1. Confirm which social accounts should receive videos.
