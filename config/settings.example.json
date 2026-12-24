@@ -1,0 +1,17 @@
+{
+  "timezone": "Asia/Kolkata",
+  "daily_upload_target": 3,
+  "schedule_ist": ["09:00", "14:00", "20:00"],
+  "formats": {
+    "shorts": {
+      "aspect_ratio": "9:16",
+      "max_duration_seconds": 180
+    },
+    "regular": {
+      "aspect_ratio": "16:9"
+    }
+  },
+  "default_privacy_status": "private",
+  "require_rights_record": true,
+  "require_manual_test_before_publication": true
+}
