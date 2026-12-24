@@ -122,3 +122,17 @@ The discovery command writes candidates and their rights status. It does not pub
 ## Code licence
 
 The project code is MIT licensed. This does not grant any rights to third-party video, audio, images, characters or trademarks.
+
+
+## First YouTube publication
+
+The first PeakReel test Short, **Biscuit: From Stray Dog to Superhero**, was published publicly on 2026-12-25 at 02:35 Asia/Kolkata through the connected Metricool YouTube account.
+
+- YouTube Short: https://www.youtube.com/shorts/vtsWtgPLqfA
+- Title: ಒಂದು ಬೀದಿನಾಯಿಯ ನಿಜವಾದ ಶಕ್ತಿ ಪ್ರೀತಿ ❤️ | Biscuit #Shorts
+- Visibility: Public
+- Source: The Studio, https://www.thestudio.io/osvideo/
+- Licence/credit: CC BY 4.0; “Biscuit by The Studio (thestudio.io), CC BY 4.0”
+- Media used: original English-language video and soundtrack; no Kannada dubbing or custom re-edit was applied in this first test.
+
+This is a first publishing smoke test, not proof of audience growth. The next step is to collect YouTube retention and engagement data, then create original Kannada-first edits and compare their performance. Do not re-upload this same file.
