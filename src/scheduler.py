@@ -1,4 +1,4 @@
-"""Safe starter scheduler: validates setup without uploading anything."""
+"""PeakReel command-line entry point. Discovery does not publish content."""
 
 from __future__ import annotations
 
@@ -8,7 +8,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS_PATH = ROOT / "config" / "settings.example.json"
-MANIFEST_PATH = ROOT / "queue" / "manifest.example.json"
 
 
 def load_json(path: Path) -> dict:
@@ -18,41 +17,39 @@ def load_json(path: Path) -> dict:
 
 def check() -> int:
     settings = load_json(SETTINGS_PATH)
-    manifest = load_json(MANIFEST_PATH)
-    items = manifest.get("items", [])
     print("PeakReel AutoPublisher configuration check")
     print(f"Timezone: {settings.get('timezone')}")
-    print(f"Daily target: {settings.get('daily_upload_target')}")
-    print(f"Queue records: {len(items)}")
-    print("Publishing: DISABLED (setup and private test required)")
+    print(f"Daily post target: {settings.get('daily_post_target')}")
+    print(f"Schedule: {', '.join(settings.get('schedule_ist', []))} IST")
+    print(f"Publishing enabled: {settings.get('publishing', {}).get('enabled', False)}")
+    print("No videos are uploaded by this check.")
+    return 0
 
-    problems = []
-    for index, item in enumerate(items, start=1):
-        for field in ("id", "file_uri", "title", "source_url", "rights_basis", "license_name", "permission_evidence"):
-            value = str(item.get(field, "")).strip()
-            if not value or value.startswith("REPLACE_WITH"):
-                problems.append(f"Queue item {index}: set a valid {field}")
-        if item.get("rights_basis") not in {
-            "owner_created_or_written_permission_or_verified_license"
-        }:
-            problems.append(f"Queue item {index}: rights_basis must be reviewed and explicit")
 
-    if problems:
-        print("\nSetup items to complete:")
-        for problem in problems:
-            print(f"- {problem}")
-    else:
-        print("Example queue structure is complete. This check does not verify legal rights.")
+def discover() -> int:
+    from src.github_discovery import discover_candidates
+
+    candidates = discover_candidates()
+    output = ROOT / "queue" / "candidates.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps({"candidates": candidates}, indent=2), encoding="utf-8")
+    curated = sum(1 for item in candidates if item.get("rights_status") == "allowlisted_source_needs_asset_review")
+    review = len(candidates) - curated
+    print(f"Found {len(candidates)} video candidates; {curated} from curated source repositories; {review} require review.")
+    print("Discovery only: no media downloaded and no social posts published.")
     return 0
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true", help="Validate starter configuration only")
+    parser = argparse.ArgumentParser(description="PeakReel GitHub video discovery")
+    parser.add_argument("--check", action="store_true", help="Validate project settings")
+    parser.add_argument("--discover", action="store_true", help="Discover GitHub video candidates")
     args = parser.parse_args()
     if args.check:
         return check()
-    parser.error("No publishing command is enabled yet. Complete OAuth, storage, and private testing first.")
+    if args.discover:
+        return discover()
+    parser.error("Choose --check or --discover. Publishing is not enabled in this build.")
     return 2
 
 
