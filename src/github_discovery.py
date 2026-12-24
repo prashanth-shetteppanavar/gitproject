@@ -45,24 +45,55 @@ def curated_asset_map() -> dict[str, dict[str, dict[str, Any]]]:
     }
 
 
+def scan_repo_for_video_files(repo: dict[str, Any]) -> list[dict[str, Any]]:
+    """Enumerate video paths in a candidate repo; all are review-only."""
+    full_name = repo.get("full_name")
+    branch = repo.get("default_branch")
+    if not full_name or not branch:
+        return []
+    try:
+        tree = get_json(f"{API}/repos/{full_name}/git/trees/{branch}", {"recursive": "1"})
+    except requests.RequestException as exc:
+        return [{
+            "repository": full_name,
+            "repository_url": repo.get("html_url"),
+            "rights_status": "manual_review_required",
+            "reason": f"Could not inspect repository tree: {exc}",
+        }]
+    assets = []
+    for entry in tree.get("tree", []):
+        path = entry.get("path", "")
+        if Path(path).suffix.lower() not in VIDEO_EXTENSIONS:
+            continue
+        assets.append({
+            "repository": full_name,
+            "repository_url": repo.get("html_url"),
+            "path": path,
+            "download_url": f"https://raw.githubusercontent.com/{full_name}/{branch}/{path}",
+            "size_bytes": entry.get("size"),
+            "sha": entry.get("sha"),
+            "rights_status": "manual_review_required",
+            "reason": "Found a video file, but this repository/file has not passed the exact-asset licence allowlist.",
+        })
+    return assets
+
+
 def search_candidate_repositories() -> list[dict[str, Any]]:
-    """Search GitHub repositories. These results are never auto-approved."""
+    """Search public repositories, then inspect candidate trees for video files.
+
+    Results are always review-only; no broad search result is auto-approved.
+    """
     found: dict[str, dict[str, Any]] = {}
     for query in SEARCH_QUERIES:
         payload = get_json(f"{API}/search/repositories", {"q": query, "sort": "updated", "per_page": 10})
         for repo in payload.get("items", []):
             full_name = repo.get("full_name")
             if full_name:
-                found[full_name] = {
-                    "repository": full_name,
-                    "repository_url": repo.get("html_url"),
-                    "description": repo.get("description"),
-                    "default_branch": repo.get("default_branch"),
-                    "stars": repo.get("stargazers_count", 0),
-                    "rights_status": "manual_review_required",
-                    "reason": "Public GitHub search result; inspect exact asset and upstream licence before use.",
-                }
-    return list(found.values())
+                found[full_name] = repo
+    results: list[dict[str, Any]] = []
+    for repo in found.values():
+        results.extend(scan_repo_for_video_files(repo))
+    return results
 
 
 def scan_curated_repositories() -> list[dict[str, Any]]:
@@ -112,10 +143,11 @@ def scan_curated_repositories() -> list[dict[str, Any]]:
 
 
 def discover_candidates() -> list[dict[str, Any]]:
-    """Combine curated repository scans with broad GitHub discovery results."""
-    candidates = scan_curated_repositories()
-    curated_names = {item["repository"] for item in candidates}
-    for repo in search_candidate_repositories():
-        if repo["repository"] not in curated_names:
-            candidates.append(repo)
-    return candidates
+    """Combine curated repository scans with broad GitHub video-file discovery."""
+    curated = scan_curated_repositories()
+    curated_keys = {(item.get("repository"), item.get("path")) for item in curated}
+    other = search_candidate_repositories()
+    for item in other:
+        if (item.get("repository"), item.get("path")) not in curated_keys:
+            curated.append(item)
+    return curated
