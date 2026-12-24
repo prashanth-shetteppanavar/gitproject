@@ -1,78 +1,84 @@
 # PeakReel AutoPublisher
 
-A cloud-based starter project for managing a legally reusable video queue and publishing approved videos to an authorized YouTube channel.
+PeakReel is designed to discover candidate videos in public GitHub repositories, validate their provenance and reuse rights, prepare approved media, and publish through connected social platforms.
 
-## Current status
+**Telegram is not part of this architecture.**
 
-This repository is the **starter scaffold**, not an active uploader yet. No videos will be collected or published until the owner configures storage, source permissions, and YouTube OAuth credentials.
+## Workflow
 
-## Planned workflow
+1. Search public GitHub repositories for video assets and source catalogues.
+2. Inspect repository files, README and licence evidence.
+3. Put unknown or ambiguous sources into a review-only queue.
+4. Accept only assets whose exact repository/file and upstream licence are in the curated allowlist.
+5. Download approved assets to temporary worker storage (never commit large videos to this code repository).
+6. Inspect duration, dimensions, codec, file size and SHA-256; reject malformed and duplicate files.
+7. Prepare platform-specific versions (Shorts/Reels/vertical and standard landscape).
+8. Publish through authorized platform APIs or a connected publishing service.
+9. Record source attribution, destination post IDs, timestamps and errors.
 
-1. Accept video submissions from an authorized Telegram bot or approved source catalogue.
-2. Keep the original source URL, licence, attribution requirements, and proof of permission with every video.
-3. Validate the video file, metadata, duplicate status, and YouTube format requirements.
-4. Upload through the official YouTube Data API using OAuth 2.0.
-5. Record the YouTube video ID and upload outcome.
-6. Notify the owner through Telegram.
+## GitHub source discovery
 
-## Publishing plan
+The scanner is designed to search beyond a single repository. Public GitHub search results are **candidates**, not proof of permission. A repository being public, containing an MP4, or having a permissive-looking README does not automatically make every file reusable.
 
-Target: 3 uploads per day (2 Shorts and 1 regular video), at 09:00, 14:00, and 20:00 India Standard Time. These are intended publishing times; the schedule will only be enabled after the owner completes setup and a private test upload succeeds.
+The first curated examples are Blender Foundation open movies mirrored in andreasbotsikas/DemoVideos:
 
-GitHub Actions cron uses UTC. The corresponding UTC times are 03:30, 08:30, and 14:30.
+- Big Buck Bunny — CC BY 3.0; official source licence: https://peach.blender.org/about/
+- Sintel — CC BY 3.0; official source licence: https://durian.blender.org/sharing/
+- Tears of Steel — CC BY 3.0; official source licence: https://mango.blender.org/about/
+- Elephants Dream — CC BY 2.5; official source information: https://orange.blender.org/press/
 
-## Safety and rights checks
+These are examples for testing the discovery and rights pipeline, not an unlimited supply of fresh content. Full-film redistribution requires preserving the credits roll where the original licence instructions require it. Reusing clips requires the corresponding attribution. Review source terms before each new asset is approved.
 
-- Only upload videos that you created, licensed, or have explicit permission to reuse.
-- A public Telegram post, public GitHub repository, or downloadable file is not automatically licensed for reuse.
-- Do not upload full copyrighted cartoon episodes or clips without permission.
-- Keep a source and licence record for every asset.
-- Avoid repetitive or minimally changed third-party content; it can create copyright and YouTube monetization problems.
-- The first end-to-end test should use a video you own and upload it as **private**.
+## Social publishing
+
+The publishing layer will support YouTube and additional platforms through their official APIs or an authorized social publishing provider. Each destination must be explicitly connected and authorized.
+
+Current target cadence: 3 posts per day, planned at 09:00, 14:00 and 20:00 Asia/Kolkata. Intended mix: 2 vertical short-form videos and 1 regular landscape video. A platform may impose different length, aspect-ratio, account-type, review and API requirements.
+
+**Publishing remains disabled** until the target accounts are confirmed, credentials are configured securely, and a private/test post succeeds. The current workflow only discovers and validates candidates; it does not publish.
+
+## Rights, quality and originality safeguards
+
+- Do not download or republish arbitrary copyrighted cartoons, films, TV episodes, creator videos or music.
+- Keep the exact source repository, file path, original creator, official licence URL, required attribution and evidence with every asset.
+- Unknown licences, non-commercial-only licences, no-derivatives licences, missing permissions, and conflicting terms must be rejected or sent for manual review.
+- Respect publicity, privacy, performer/image, trademark, music and third-party embedded-content rights; a video licence may not clear every element.
+- Add meaningful original value where appropriate (for example, original narration, educational context, editing and captions). A licence does not guarantee platform monetization eligibility.
+- Do not repeat the same source asset across the queue. Store a SHA-256 hash and publishing history.
+- Never publish automatically if the rights record is incomplete.
 
 ## Repository layout
 
-- `src/`: application modules
-- `config/settings.example.json`: non-secret configuration template
-- `queue/manifest.example.json`: example video queue record
-- `.github/workflows/pipeline.yml`: manual-only workflow until setup is complete
+- src/github_discovery.py: GitHub repository and video-file discovery
+- src/rights_gate.py: strict allowlist and licence evidence checks
+- src/video_inspector.py: FFprobe metadata inspection
+- src/scheduler.py: validation and discovery entry point
+- sources/github_sources.json: curated source allowlist
+- config/settings.example.json: non-secret configuration
+- queue/: generated candidate and approved-asset manifests
+- .github/workflows/pipeline.yml: scheduled discovery/validation only
 
-## Setup overview
+## Setup
 
-1. Create a Google Cloud project and enable **YouTube Data API v3**.
-2. Configure an OAuth consent screen and an OAuth client for a desktop application.
-3. Obtain an OAuth refresh token for the Google account that owns or manages the target YouTube channel. Use Google's official OAuth flow; never share your password or browser cookies.
-4. Create a Telegram bot with [@BotFather](https://t.me/BotFather), then restrict submissions to your Telegram user ID.
-5. Choose durable video storage (for example, Google Drive or an object-storage service). Do not store large MP4 files in Git.
-6. Add credentials to GitHub Actions Secrets only after the code and OAuth flow are reviewed.
+1. Confirm which social accounts should receive videos.
+2. Connect the relevant channels/accounts to the publishing provider or create official API credentials.
+3. Store credentials as GitHub Actions Secrets or in a dedicated secret manager. Never commit OAuth tokens, API keys, cookies or passwords.
+4. Choose durable temporary/object storage for media files. GitHub is used for code and manifests, not as a permanent video CDN.
+5. Run discovery and review candidate licences.
+6. Test one video privately/unlisted as supported by the destination platform.
+7. Enable public scheduled publishing only after a successful test and an explicit enable switch.
 
-## GitHub Actions secrets (planned)
+## Development
 
-- `YOUTUBE_CLIENT_ID`
-- `YOUTUBE_CLIENT_SECRET`
-- `YOUTUBE_REFRESH_TOKEN`
-- `TELEGRAM_BOT_TOKEN`
-- `TELEGRAM_ALLOWED_USER_ID`
+Python 3.11+ and FFmpeg/FFprobe are recommended.
 
-Storage credentials will be added after the storage provider is selected. Never commit secrets to this repository.
+    python -m venv .venv
+    pip install -r requirements.txt
+    python -m src.scheduler --check
+    python -m src.scheduler --discover
 
-## Local development
+The discovery command writes candidates and their rights status. It does not publish.
 
-Python 3.11 or newer is recommended.
+## Code licence
 
-```bash
-python -m venv .venv
-# Activate the virtual environment, then:
-pip install -r requirements.txt
-python -m src.scheduler --check
-```
-
-The current scheduler only validates configuration and queue records. It does not publish videos yet.
-
-## Scheduling
-
-The workflow is intentionally **manual-only** during setup. After OAuth, storage, rights checks, and a private test upload are verified, add the three UTC cron entries documented above.
-
-## License
-
-The code in this repository is provided under the MIT License. This code licence does not grant rights to any videos or third-party assets processed by the application.
+The project code is MIT licensed. This does not grant any rights to third-party video, audio, images, characters or trademarks.
