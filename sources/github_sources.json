@@ -85,7 +85,7 @@
       "declared_licence": "CC-BY-4.0",
       "declared_credit": "Biscuit / Studio Open clips by The Studio (thestudio.io), CC BY 4.0",
       "source_creator": "The Studio",
-      "review_reason": "Promising native 9:16 animated short with emotional rescue story and editable source assets. Repository is newly published/low-history; README claims 60 seconds while script says 100 seconds. Verify exact media, duration, music rights and uploader identity before approval.",
+      "review_reason": "Priority candidate: The Studio's own official OS Video page independently confirms Biscuit is a 60-second vertical 9:16 animated short released under CC BY 4.0 with permission to dub, edit and commercially reuse with attribution. The GitHub README agrees, but the bundled script says 100 seconds; validate the actual MP4 duration and check embedded music/audio before rendering.",
       "asset_paths": [
         "biscuit/biscuit-from-stray-dog-to-superhero.mp4",
         "biscuit/script.txt",
@@ -94,7 +94,9 @@
         "pack-01/sally-first-day.mp4",
         "pack-01/chadwick-blaze-intro.mp4",
         "pack-01/sally-i-am-strong-loop.mp4"
-      ]
+      ],
+      "official_source_page": "https://www.thestudio.io/osvideo/",
+      "priority_reason": "Emotional animal story, clear hero transformation, vertical-first format, and source script/scenes enable a Kannada dub and original edit."
     }
   ]
 }
