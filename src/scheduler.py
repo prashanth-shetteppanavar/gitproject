@@ -30,11 +30,15 @@ def discover() -> int:
     from src.github_discovery import discover_candidates
     from src.rights_gate import assess
 
+    from src.content_ranker import score_candidate
+
     candidates = discover_candidates()
     for item in candidates:
         eligible, note = assess(item)
         item["rights_gate_passed_to_review"] = eligible
         item["rights_review_note"] = note
+    candidates = [score_candidate(item) for item in candidates]
+    candidates.sort(key=lambda item: item.get("creative_potential_score", 0), reverse=True)
 
     output = ROOT / "queue" / "candidates.json"
     output.parent.mkdir(parents=True, exist_ok=True)
