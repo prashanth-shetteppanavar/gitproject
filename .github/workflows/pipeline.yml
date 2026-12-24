@@ -1,16 +1,26 @@
-name: PeakReel AutoPublisher setup check
+name: PeakReel GitHub video discovery
 
 on:
   workflow_dispatch:
+  schedule:
+    # 09:00, 14:00 and 20:00 IST (GitHub Actions cron is UTC).
+    - cron: "30 3 * * *"
+    - cron: "30 8 * * *"
+    - cron: "30 14 * * *"
 
 permissions:
   contents: read
 
+concurrency:
+  group: peakreel-discovery
+  cancel-in-progress: false
+
 jobs:
-  validate-starter:
+  discover:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Check out repository
+      - name: Check out project
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -18,5 +28,12 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Validate starter configuration (no uploads)
-        run: python -m src.scheduler --check
+      - name: Discover GitHub video candidates
+        run: python -m src.scheduler --discover
+      - name: Upload discovery report
+        uses: actions/upload-artifact@v4
+        with:
+          name: peakreel-discovery-report
+          path: queue/candidates.json
+          if-no-files-found: error
+          retention-days: 7
