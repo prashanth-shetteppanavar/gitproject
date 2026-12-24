@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: peakreel-discovery
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out project
         uses: actions/checkout@v4
@@ -29,6 +30,8 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Discover GitHub video candidates
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python -m src.scheduler --discover
       - name: Upload discovery report
         uses: actions/upload-artifact@v4
