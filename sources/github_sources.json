@@ -1,0 +1,79 @@
+{
+  "sources": [
+    {
+      "repository": "andreasbotsikas/DemoVideos",
+      "default_branch": "master",
+      "source_readme": "https://github.com/andreasbotsikas/DemoVideos/blob/master/Readme.md",
+      "asset_paths": [
+        {
+          "path": "big_buck_bunny.mp4",
+          "title": "Big Buck Bunny",
+          "creator": "Blender Foundation",
+          "licence": "CC-BY-3.0",
+          "licence_url": "https://peach.blender.org/about/",
+          "attribution": "(c) copyright 2008, Blender Foundation / www.bigbuckbunny.org",
+          "whole_film_credit_requirement": "Preserve the entire credits roll when redistributing the complete film."
+        },
+        {
+          "path": "sintel.mp4",
+          "title": "Sintel",
+          "creator": "Blender Foundation / Durian Open Movie Team",
+          "licence": "CC-BY-3.0",
+          "licence_url": "https://durian.blender.org/sharing/",
+          "attribution": "© copyright Blender Foundation | durian.blender.org",
+          "whole_film_credit_requirement": "Preserve the entire credits scroll when redistributing the complete film."
+        },
+        {
+          "path": "tears_of_steel.mp4",
+          "title": "Tears of Steel",
+          "creator": "Blender Foundation / Mango Open Movie Team",
+          "licence": "CC-BY-3.0",
+          "licence_url": "https://mango.blender.org/about/",
+          "attribution": "© Blender Foundation; retain the film credit scroll.",
+          "whole_film_credit_requirement": "Keep the credit scroll included when sharing/showing the full film."
+        },
+        {
+          "path": "elephants_dream.mp4",
+          "title": "Elephants Dream",
+          "creator": "Blender Foundation / Netherlands Media Art Institute",
+          "licence": "CC-BY-2.5",
+          "licence_url": "https://orange.blender.org/press/",
+          "attribution": "(c) copyright 2006, Blender Foundation / Netherlands Media Art Institute / www.elephantsdream.org",
+          "whole_film_credit_requirement": "Preserve required creator credits. The film licence is distinct from separately distributed soundtrack files."
+        }
+      ]
+    },
+    {
+      "repository": "chintan9/Big-Buck-Bunny",
+      "default_branch": "master",
+      "source_readme": "https://github.com/chintan9/Big-Buck-Bunny/blob/master/README.md",
+      "asset_paths": [
+        {
+          "path": "BigBuckBunny720p30s.mp4",
+          "title": "Big Buck Bunny (30-second sample)",
+          "creator": "Blender Foundation",
+          "licence": "CC-BY-3.0",
+          "licence_url": "https://peach.blender.org/about/",
+          "attribution": "(c) copyright 2008, Blender Foundation / www.bigbuckbunny.org",
+          "whole_film_credit_requirement": "This is a short sample file, not the complete film."
+        },
+        {
+          "path": "BigBuckBunny480p30s.mp4",
+          "title": "Big Buck Bunny (30-second sample)",
+          "creator": "Blender Foundation",
+          "licence": "CC-BY-3.0",
+          "licence_url": "https://peach.blender.org/about/",
+          "attribution": "(c) copyright 2008, Blender Foundation / www.bigbuckbunny.org",
+          "whole_film_credit_requirement": "This is a short sample file, not the complete film."
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "github_public_search_results_are_candidates_only": true,
+    "exact_asset_path_must_be_allowlisted": true,
+    "must_recheck_upstream_licence_before_download": true,
+    "unknown_or_conflicting_terms": "manual_review",
+    "auto_publish_from_unreviewed_repository": false
+  }
+}
