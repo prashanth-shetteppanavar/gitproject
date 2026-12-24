@@ -52,7 +52,7 @@ The candidate is ranked for creative potential, not predicted views. It stays in
 
 The publishing layer will support YouTube and additional platforms through their official APIs or an authorized social publishing provider. Each destination must be explicitly connected and authorized.
 
-Current target cadence: 3 posts per day, planned at 09:00, 14:00 and 20:00 Asia/Kolkata. Intended mix: 2 vertical short-form videos and 1 regular landscape video. A platform may impose different length, aspect-ratio, account-type, review and API requirements.
+Growth target: work towards 3 YouTube Shorts per day, using 09:00, 14:00 and 20:00 Asia/Kolkata as initial test slots. This is a future target, not an active publishing automation: the current GitHub Actions workflow runs discovery only. Begin with one carefully reviewed upload per day, measure the channel's own retention and engagement, and increase cadence only when quality remains stable. See `docs/shorts-growth-experiment.md` for the testing plan.
 
 **Publishing remains disabled** until the target accounts are confirmed, credentials are configured securely, and a private/test post succeeds. The current workflow only discovers and validates candidates; it does not publish.
 
