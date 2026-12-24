@@ -29,6 +29,25 @@ The first curated examples are Blender Foundation open movies mirrored in andrea
 
 These are examples for testing the discovery and rights pipeline, not an unlimited supply of fresh content. Full-film redistribution requires preserving the credits roll where the original licence instructions require it. Reusing clips requires the corresponding attribution. Review source terms before each new asset is approved.
 
+## High-priority creative candidate: Biscuit
+
+The Studio's official OS Video page independently lists **Biscuit: From Stray Dog to Superhero** as a 60-second vertical 9:16 animated short under CC BY 4.0 and explicitly permits dubbing, re-editing and commercial reuse with attribution:
+https://www.thestudio.io/osvideo/
+
+The public GitHub source includes the film, scene clips, script, narration and prompts:
+https://github.com/dlaneycreative-design/studio-open
+
+Creative treatment to test (not a claim of guaranteed virality):
+- Open on the strongest emotional visual in the first 1–2 seconds, not a logo or slow title card.
+- Produce an original Kannada dub with a natural local voice; replace or re-score the existing audio only with music whose commercial rights are documented.
+- Keep the 9:16 frame, readable Kannada captions and fast but coherent scene pacing.
+- Give the short a fresh Kannada title and a strong emotional payoff; include the required CC BY 4.0 credit and state that it was dubbed/edited.
+- Use the source scene files to create a genuinely new edit rather than simply reposting the same finished MP4.
+
+Validation note: the official page and repository README call the finished short 60 seconds, while the bundled production script says 100 seconds. The actual MP4 duration must be checked before approving an export.
+
+The candidate is ranked for creative potential, not predicted views. It stays in manual asset validation until its exact media file, soundtrack and licence record are checked.
+
 ## Social publishing
 
 The publishing layer will support YouTube and additional platforms through their official APIs or an authorized social publishing provider. Each destination must be explicitly connected and authorized.
@@ -36,6 +55,13 @@ The publishing layer will support YouTube and additional platforms through their
 Current target cadence: 3 posts per day, planned at 09:00, 14:00 and 20:00 Asia/Kolkata. Intended mix: 2 vertical short-form videos and 1 regular landscape video. A platform may impose different length, aspect-ratio, account-type, review and API requirements.
 
 **Publishing remains disabled** until the target accounts are confirmed, credentials are configured securely, and a private/test post succeeds. The current workflow only discovers and validates candidates; it does not publish.
+
+## Content selection strategy
+
+Prioritize vertical-first stories with a clear first-second hook, emotional stakes or relatable humour, a distinct payoff, strong visual clarity, and enough source material for a meaningful localized remake. For India, Meta's 2026 study reports strong engagement across comedy, lifestyle/fitness, fashion/beauty and sports; use this as a broad signal, then let each connected account's own watch-time, retention, shares and saves decide what to make more of:
+https://about.fb.com/news/2026/06/reels-is-shaping-indias-video-first-future-across-gen-z-women-bharat/
+
+Use a rolling test: compare several hook/caption variants, then promote only concepts that outperform the channel's own baseline. Do not label a video "viral" based on repository stars, search rank or a creative score.
 
 ## Rights, quality and originality safeguards
 
