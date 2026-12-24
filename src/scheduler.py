@@ -28,14 +28,20 @@ def check() -> int:
 
 def discover() -> int:
     from src.github_discovery import discover_candidates
+    from src.rights_gate import assess
 
     candidates = discover_candidates()
+    for item in candidates:
+        eligible, note = assess(item)
+        item["rights_gate_passed_to_review"] = eligible
+        item["rights_review_note"] = note
+
     output = ROOT / "queue" / "candidates.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps({"candidates": candidates}, indent=2), encoding="utf-8")
-    curated = sum(1 for item in candidates if item.get("rights_status") == "allowlisted_source_needs_asset_review")
+    curated = sum(1 for item in candidates if item.get("rights_gate_passed_to_review"))
     review = len(candidates) - curated
-    print(f"Found {len(candidates)} video candidates; {curated} from curated source repositories; {review} require review.")
+    print(f"Found {len(candidates)} video candidates; {curated} have curated licence evidence; {review} require manual review.")
     print("Discovery only: no media downloaded and no social posts published.")
     return 0
 
