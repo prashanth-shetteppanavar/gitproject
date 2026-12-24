@@ -1,17 +1,36 @@
 {
   "timezone": "Asia/Kolkata",
-  "daily_upload_target": 3,
+  "daily_post_target": 3,
   "schedule_ist": ["09:00", "14:00", "20:00"],
+  "content_mix": {
+    "vertical_short_posts": 2,
+    "landscape_regular_posts": 1
+  },
   "formats": {
-    "shorts": {
+    "vertical": {
       "aspect_ratio": "9:16",
-      "max_duration_seconds": 180
+      "target_width": 1080,
+      "target_height": 1920
     },
-    "regular": {
-      "aspect_ratio": "16:9"
+    "landscape": {
+      "aspect_ratio": "16:9",
+      "target_width": 1920,
+      "target_height": 1080
     }
   },
-  "default_privacy_status": "private",
-  "require_rights_record": true,
-  "require_manual_test_before_publication": true
+  "github_discovery": {
+    "enabled": true,
+    "max_repositories_per_query": 10,
+    "max_assets_per_repository": 30
+  },
+  "rights": {
+    "unknown_licence_action": "review",
+    "require_official_licence_url": true,
+    "require_exact_asset_allowlist": true
+  },
+  "publishing": {
+    "enabled": false,
+    "default_visibility": "private",
+    "require_successful_test_post": true
+  }
 }
