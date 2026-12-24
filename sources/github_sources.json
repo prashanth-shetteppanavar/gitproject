@@ -75,5 +75,26 @@
     "must_recheck_upstream_licence_before_download": true,
     "unknown_or_conflicting_terms": "manual_review",
     "auto_publish_from_unreviewed_repository": false
-  }
+  },
+  "review_sources": [
+    {
+      "repository": "dlaneycreative-design/studio-open",
+      "default_branch": "main",
+      "source_readme": "https://github.com/dlaneycreative-design/studio-open/blob/main/README.md",
+      "licence_file": "https://github.com/dlaneycreative-design/studio-open/blob/main/LICENSE.md",
+      "declared_licence": "CC-BY-4.0",
+      "declared_credit": "Biscuit / Studio Open clips by The Studio (thestudio.io), CC BY 4.0",
+      "source_creator": "The Studio",
+      "review_reason": "Promising native 9:16 animated short with emotional rescue story and editable source assets. Repository is newly published/low-history; README claims 60 seconds while script says 100 seconds. Verify exact media, duration, music rights and uploader identity before approval.",
+      "asset_paths": [
+        "biscuit/biscuit-from-stray-dog-to-superhero.mp4",
+        "biscuit/script.txt",
+        "biscuit/narration-lines.txt",
+        "biscuit/prompts.txt",
+        "pack-01/sally-first-day.mp4",
+        "pack-01/chadwick-blaze-intro.mp4",
+        "pack-01/sally-i-am-strong-loop.mp4"
+      ]
+    }
+  ]
 }
